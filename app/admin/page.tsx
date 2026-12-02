@@ -6,7 +6,7 @@ import AdminPanel from "../components/AdminPanel";
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
-  const authed = isAdminAuthenticated();
+  const authed = await isAdminAuthenticated();
 
   if (!authed) {
     return (

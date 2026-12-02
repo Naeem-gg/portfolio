@@ -48,8 +48,8 @@ export function verifyPassword(password: string) {
   }
 }
 
-export function isAdminAuthenticated() {
-  const jar = cookies();
+export async function isAdminAuthenticated() {
+  const jar = await cookies();
   return verifyAdminToken(jar.get(COOKIE_NAME)?.value);
 }
 

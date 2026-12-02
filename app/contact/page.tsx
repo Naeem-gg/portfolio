@@ -1,7 +1,12 @@
 import Link from "next/link";
-import { ArrowUpRight, Github, Linkedin, Mail, Twitter } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import ContactForm from "../components/ContactForm";
 import { Reveal } from "../components/Reveal";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  TwitterIcon,
+} from "../components/SocialIcons";
 import { SITE } from "@/lib/constants";
 import { getSocialLinks } from "@/lib/data";
 
@@ -16,9 +21,9 @@ export default async function ContactPage() {
   const social = await getSocialLinks();
 
   const defaults = [
-    { label: "GitHub", href: SITE.github, icon: Github },
-    { label: "X / Twitter", href: SITE.twitter, icon: Twitter },
-    { label: "LinkedIn", href: SITE.linkedin, icon: Linkedin },
+    { label: "GitHub", href: SITE.github, icon: GithubIcon },
+    { label: "X / Twitter", href: SITE.twitter, icon: TwitterIcon },
+    { label: "LinkedIn", href: SITE.linkedin, icon: LinkedinIcon },
     { label: "Email", href: `mailto:${SITE.email}`, icon: Mail },
   ];
 

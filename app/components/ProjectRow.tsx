@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { GithubIcon } from "./SocialIcons";
 import { Reveal } from "./Reveal";
 import type { Projects } from "@/drizzle/types";
 
@@ -69,7 +70,7 @@ export default function ProjectRow({
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition hover:text-signal"
               >
-                <Github className="h-4 w-4" />
+                <GithubIcon className="h-4 w-4" />
                 Source
               </Link>
             ) : null}

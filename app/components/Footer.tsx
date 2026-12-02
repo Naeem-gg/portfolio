@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Github, Linkedin, Mail, Twitter } from "lucide-react";
+import { Mail } from "lucide-react";
+import { GithubIcon, LinkedinIcon, TwitterIcon } from "./SocialIcons";
 import { SITE } from "@/lib/constants";
 
 export default function Footer() {
@@ -30,7 +31,7 @@ export default function Footer() {
             className="text-muted-foreground transition hover:text-signal"
             aria-label="GitHub"
           >
-            <Github className="h-5 w-5" />
+            <GithubIcon className="h-5 w-5" />
           </a>
           <a
             href={SITE.twitter}
@@ -39,7 +40,7 @@ export default function Footer() {
             className="text-muted-foreground transition hover:text-signal"
             aria-label="Twitter"
           >
-            <Twitter className="h-5 w-5" />
+            <TwitterIcon className="h-5 w-5" />
           </a>
           <a
             href={SITE.linkedin}
@@ -48,7 +49,7 @@ export default function Footer() {
             className="text-muted-foreground transition hover:text-signal"
             aria-label="LinkedIn"
           >
-            <Linkedin className="h-5 w-5" />
+            <LinkedinIcon className="h-5 w-5" />
           </a>
           <a
             href={`mailto:${SITE.email}`}
