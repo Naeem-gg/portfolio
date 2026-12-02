@@ -17,12 +17,12 @@ export default function ProjectRow({
   return (
     <Reveal delay={Math.min(index * 0.06, 0.3)}>
       <article className="group grid gap-5 border-b border-border/70 py-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)] md:gap-10 md:py-10">
-        <div className="relative aspect-[16/10] overflow-hidden bg-secondary/60">
+        <div className="relative aspect-[2/1] overflow-hidden border border-border/50 bg-secondary/60">
           <Image
             src={project.img}
             alt={project.title}
             fill
-            className="object-cover transition duration-700 group-hover:scale-[1.03]"
+            className="object-contain object-left transition duration-700 group-hover:scale-[1.02]"
             sizes="(max-width: 768px) 100vw, 45vw"
             unoptimized
           />
