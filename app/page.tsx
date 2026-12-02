@@ -1,101 +1,109 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import Hero from "./components/Hero";
+import ProjectRow from "./components/ProjectRow";
+import { Reveal } from "./components/Reveal";
+import { SITE, STACK } from "@/lib/constants";
+import { getProjects } from "@/lib/data";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const featured = await getProjects({ featuredOnly: true });
+  const all = featured.length > 0 ? featured : (await getProjects()).slice(0, 4);
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <>
+      <Hero />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <section className="container-narrow section-pad py-20 sm:py-24">
+        <Reveal>
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="mono text-xs uppercase tracking-[0.2em] text-signal">
+                Selected work
+              </p>
+              <h2 className="display mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+                Projects worth opening
+              </h2>
+            </div>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition hover:text-signal"
+            >
+              All projects
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </Reveal>
+
+        {all.length > 0 ? (
+          <div>
+            {all.map((project, index) => (
+              <ProjectRow key={project.id} project={project} index={index} />
+            ))}
+          </div>
+        ) : (
+          <p className="rounded-md border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">
+            No projects yet. Add some in{" "}
+            <Link href="/admin" className="text-signal underline-offset-2 hover:underline">
+              /admin
+            </Link>
+            .
+          </p>
+        )}
+      </section>
+
+      <section className="border-y border-border/60 bg-card/30">
+        <div className="container-narrow section-pad py-20 sm:py-24">
+          <Reveal>
+            <p className="mono text-xs uppercase tracking-[0.2em] text-signal">
+              Stack
+            </p>
+            <h2 className="display mt-2 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
+              Tools I reach for when shipping product.
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <ul className="mt-10 flex flex-wrap gap-3">
+              {STACK.map((item) => (
+                <li
+                  key={item}
+                  className="mono rounded-md border border-border/70 bg-background/70 px-3 py-2 text-xs uppercase tracking-[0.14em] text-muted-foreground"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      <section className="container-narrow section-pad py-20 sm:py-24">
+        <Reveal>
+          <p className="mono text-xs uppercase tracking-[0.2em] text-signal">
+            About
+          </p>
+          <h2 className="display mt-2 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl">
+            {SITE.bio}
+          </h2>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-primary-foreground transition hover:bg-ink/90"
+            >
+              More about me
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border px-5 py-2.5 text-sm font-medium transition hover:border-signal/50 hover:text-signal"
+            >
+              Contact
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+    </>
   );
 }
